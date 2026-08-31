@@ -1,0 +1,7 @@
+# local tooling venv
+.venv/
+
+# sample transcripts and generated outputs — private session data, never commit
+*.jsonl
+*.handoff.md
+*.handoff.assets/
