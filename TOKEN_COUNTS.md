@@ -1,7 +1,10 @@
 # Token counts — handoff-trimmer
 
-Measured 2026-09-01 on the two sample transcripts kept in this repo
-(see `AGENTS.md` for how they were produced). Tokenized with
+Measured 2026-09-01 on two real sessions of the author's: an 18 MB Claude
+Code transcript and a 59 MB Codex CLI rollout. They contain private work
+and are not in the repo; only the numbers are published. The synthetic
+example in `examples/` is the reproducible one (see the README). Tokenized
+with
 [tiktoken](https://github.com/openai/tiktoken) 0.14.0:
 
 - `o200k_base` — the encoding used by the GPT-4o / GPT-5 family (Codex CLI)

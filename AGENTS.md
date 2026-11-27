@@ -51,18 +51,19 @@ markdown is the primary artifact.
 
 ## Testing
 
-No test suite. The repo keeps two real sample transcripts for manual
-verification:
-
-- `claude-session.jsonl` (18 MB Claude Code session)
-- `codex-session.jsonl` (59 MB Codex session, contains 3 generated images)
-
-After changing the script, rerun both and eyeball the outputs:
+No test suite. The committed check is the synthetic example in
+`examples/`. After changing the script, regenerate it and look at the diff:
 
 ```sh
-python trim_handoff.py claude-session.jsonl -o claude-session.handoff.md --jsonl claude-session.trimmed.jsonl
-python trim_handoff.py codex-session.jsonl -o codex-session.handoff.md --jsonl codex-session.trimmed.jsonl
+python3 trim_handoff.py examples/claude-code-session.jsonl
+git diff examples/
 ```
 
-Expected: handoff markdowns around 0.5% of source size, trimmed jsonls
-under 1 MB, `codex-session.handoff.assets/` containing 3 PNGs.
+With an unchanged script on Linux (or WSL) the diff is empty. On Windows
+the output has CRLF line endings and a backslash in the `source file`
+header line.
+
+Real transcripts are private session data. Keep any you test against
+outside `examples/`; `.gitignore` excludes `*.jsonl`, `*.handoff.md` and
+`*.handoff.assets/` everywhere except the two example files. Never commit
+real session content.

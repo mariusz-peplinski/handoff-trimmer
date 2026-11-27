@@ -1,0 +1,4 @@
+# Keep the example files byte-identical on every OS, so the sizes quoted in
+# the README reproduce after checkout (no CRLF conversion on Windows).
+examples/*.jsonl text eol=lf
+examples/*.md text eol=lf

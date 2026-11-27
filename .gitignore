@@ -5,3 +5,9 @@
 *.jsonl
 *.handoff.md
 *.handoff.assets/
+
+# except the synthetic example, which is made up and meant to be published
+!examples/claude-code-session.jsonl
+!examples/claude-code-session.handoff.md
+
+__pycache__/
